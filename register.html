@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Registro - The Spider Network 🕸️</title>
+  <style>
+    body {
+      background-color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #fffbf2, #f5f5f5);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 350px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover { transform: translateY(-5px); }
+
+    h1 {
+      margin-bottom: 15px;
+      font-size: 28px;
+      color: #222;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: #222;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    .frase {
+      margin-top: 25px;
+      font-style: italic;
+      color: #666;
+    }
+
+    .login-link {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #777;
+    }
+
+    .login-link a {
+      color: #222;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>¡Crea tu cuenta! 🕷️</h1>
+    <p>Únete a The Spider Network y comienza a tejer ofertas únicas</p>
+
+    <input type="email" id="email" placeholder="Correo electrónico">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="register()">Registrarse</button>
+
+    <div class="frase">¡Comienza a tejer tus propias ofertas!</div>
+
+    <div class="login-link">
+      ¿Ya tienes cuenta? <a href="login.html">¡Inicia sesión!</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // 🔥 Tu configuración de Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyCjevWYJIoz-o1sFaAWAC-cP-UWg8zdF8w",
+      authDomain: "the-spider-network.firebaseapp.com",
+      projectId: "the-spider-network",
+      storageBucket: "the-spider-network.firebasestorage.app",
+      messagingSenderId: "573348768567",
+      appId: "1:573348768567:web:17a9f5130ab8ca689608b2",
+      measurementId: "G-X9KM3R0WBQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // 🔹 Función de registro
+    window.register = function() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          alert("¡Cuenta creada! 🚀");
+          window.location.href = "login.html"; // después de registrarse, manda a login
+        })
+        .catch((error) => {
+          alert("Oops: " + error.message);
+        });
+    }
+  </script>
+
+</body>
+</html>
